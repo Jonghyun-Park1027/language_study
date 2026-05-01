@@ -268,26 +268,22 @@ card_back_img = PhotoImage(file="./images/card_back.png")
 right_img = PhotoImage(file="./images/right.png")
 wrong_img = PhotoImage(file="./images/wrong.png")
 flip_img = PhotoImage(file="./images/flip.png")
-next_img = PhotoImage(file="./images/next.png")
 
 canvas_image = canvas.create_image(400, 263, image=card_front_img)
 card_title = canvas.create_text(400, 150, text="Title", font=["Ariel", 40, "italic"])
 card_word = canvas.create_text(400, 285, text="Word", font=["Ariel", 60, "bold"], width=700)
 
-canvas.grid(row=0, column=0, columnspan=4)
+canvas.grid(row=0, column=0, columnspan=3)
 
-# 버튼들: X(다음) | 뒤집기 | 다음 | O(알고있음)
+# 버튼들: X(다음) | 뒤집기 | O(알고있음)
 wrong_button = Button(image=wrong_img, highlightthickness=0, command=next_card)
 wrong_button.grid(row=1, column=0)
 
 flip_button = Button(image=flip_img, highlightthickness=0, command=flip_card)
 flip_button.grid(row=1, column=1)
 
-next_button = Button(image=next_img, highlightthickness=0, command=next_card)
-next_button.grid(row=1, column=2)
-
 right_button = Button(image=right_img, highlightthickness=0, command=mark_known)
-right_button.grid(row=1, column=3)
+right_button.grid(row=1, column=2)
 
 # 첫 카드 표시
 window.after(100, first_card)
